@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio Terminal - Nexus</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #000;
+      color: #0f0;
+      font-family: 'Courier New', Courier, monospace;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    #ascii-container {
+      flex: 1 1 300px;
+      max-width: 350px;
+      white-space: pre;
+      color: #0f0;
+      text-shadow: 0 0 5px #0f0, 0 0 10px #0f0, 0 0 20px #0f0;
+      user-select: none;
+      margin-right: 20px;
+      font-weight: bold;
+    }
+
+    #terminal-container {
+      flex: 2 1 600px;
+      max-width: 700px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #terminal {
+      background: #111;
+      border: 2px solid #0f0;
+      border-radius: 8px;
+      padding: 20px;
+      width: 100%;
+      min-height: 450px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      box-shadow: 0 0 10px #0f0, inset 0 0 5px #0f0;
+    }
+
+    #cmdInput {
+      background: black;
+      border: none;
+      border-top: 1px solid #0a0;
+      color: #0f0;
+      font-family: monospace;
+      font-size: 18px;
+      width: 100%;
+      padding: 12px 15px;
+      outline: none;
+      margin-top: 10px;
+      box-sizing: border-box;
+    }
+
+    #info-box {
+      margin-top: 30px;
+      padding: 15px;
+      border: 2px solid #0f0;
+      border-radius: 8px;
+      max-width: 350px;
+      text-align: center;
+      box-shadow: 0 0 8px #0f0;
+    }
+
+    #pfp {
+      border-radius: 50%;
+      border: 2px solid #0f0;
+      width: 120px;
+      margin-bottom: 15px;
+    }
+
+    #info-box h2 {
+      margin: 10px 0 8px 0;
+    }
+
+    #info-box p {
+      margin: 6px 0;
+    }
+
+    a {
+      color: #0f0;
+      text-decoration: none;
+      border-bottom: 1px dotted #0f0;
+    }
+
+    a:hover {
+      color: #afa;
+      border-bottom: 1px solid #afa;
+    }
+
+    #terminal::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    #terminal::-webkit-scrollbar-thumb {
+      background-color: #0a0;
+      border-radius: 4px;
+    }
+
+    #terminal a img {
+      width: 32px;
+      vertical-align: middle;
+      margin-right: 10px;
+      filter: drop-shadow(0 0 2px #0f0);
+      transition: filter 0.3s ease;
+    }
+
+    #terminal a:hover img {
+      filter: drop-shadow(0 0 6px #afa);
+    }
+  </style>
+</head>
+<body>
+
+<div id="ascii-container">
+███╗░░██╗███████╗██╗░░██╗██╗░░░██╗░██████╗  
+████╗░██║██╔════╝╚██╗██╔╝██║░░░██║██╔════╝  
+██╔██╗██║█████╗░░░╚███╔╝░██║░░░██║╚█████╗░  
+██║╚████║██╔══╝░░░██╔██╗░██║░░░██║░╚═══██╗  
+██║░╚███║███████╗██╔╝╚██╗╚██████╔╝██████╔╝  
+╚═╝░░╚══╝╚══════╝╚═╝░░╚═╝░╚═════╝░╚═════╝░
+</div>
+
+<div id="terminal-container">
+  <div id="terminal" tabindex="0">
+Bienvenue sur le portfolio de Nexus !
+
+Tape "help" pour voir les commandes disponibles.
+
+&gt; 
+  </div>
+  <input id="cmdInput" autocomplete="off" autofocus placeholder="Tape ta commande ici..." />
+</div>
+
+<div id="info-box">
+  <img src="https://i.imgur.com/7yI242q.jpeg" alt="Photo de Nexus" id="pfp" />
+  <h2>Nexus</h2>
+  <p>Créé par le bg du 77</p>
+  <p>Immo sur valo voila quoi ez</p>
+  <p>t'as un probleme,t'as pas de meuf ? kodex</p>
+  <p>Contact : <a href="https://discord.com/channels/@me" target="_blank" rel="noopener noreferrer">Discord</a></p>
+</div>
+
+<script>
+(function(){
+  const terminal = document.getElementById('terminal');
+  const input = document.getElementById('cmdInput');
+
+  function addLine(text) {
+    terminal.innerHTML += text + '\n';
+    terminal.scrollTop = terminal.scrollHeight;
+  }
+
+  function clearScreen() {
+    terminal.innerHTML = `Bienvenue sur le portfolio de Nexus !
+
+Tape "help" pour voir les commandes disponibles.
+
+&gt; 
+`;
+  }
+
+  const commands = {
+    help: function() {
+      addLine('Commandes disponibles :');
+      addLine('- help : Affiche cette aide');
+      addLine('- about : En savoir plus sur Nexus');
+      addLine('- link : Mes réseaux sociaux (logos cliquables)');
+      addLine('- clear : Nettoyer l\'écran (texte d\'accueil reste)');
+      addLine('- secret : Une surprise spéciale');
+    },
+
+    about: function() {
+      addLine('Nexus, passionné les asians baddies.');
+      addLine('jvous 5 bars sur type soul !');
+      addLine('Créé par le bg du 77');
+      addLine('');
+      addLine('███╗░░██╗███████╗██╗░░██╗██╗░░░██╗░██████╗');
+      addLine('████╗░██║██╔════╝╚██╗██╔╝██║░░░██║██╔════╝');
+      addLine('██╔██╗██║█████╗░░░╚███╔╝░██║░░░██║╚█████╗░');
+      addLine('██║╚████║██╔══╝░░░██╔██╗░██║░░░██║░╚═══██╗');
+      addLine('██║░╚███║███████╗██╔╝╚██╗╚██████╔╝██████╔╝');
+      addLine('╚═╝░░╚══╝╚══════╝╚═╝░░╚═╝░╚═════╝░╚═════╝░');
+      addLine('');
+    },
+
+    link: function() {
+      addLine('Voici mes réseaux :');
+      addLine('');
+
+      const logos = `
+<a href="https://discord.com/channels/@me" target="_blank" rel="noopener noreferrer" title="Discord">
+  <img src="https://cdn-icons-png.flaticon.com/512/2111/2111370.png" alt="Discord">
+</a>
+<a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" title="Twitter">
+  <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter">
+</a>
+<a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" title="Instagram">
+  <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+</a>
+<a href="https://www.youtube.com/channel/UCJrSDXZmVcY8ik4zhJqEC2w" target="_blank" rel="noopener noreferrer" title="YouTube">
+  <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube">
+</a>
+<a href="https://open.spotify.com/user/31dsadacv64o3hhc4ts5wxa47xri" target="_blank" rel="noopener noreferrer" title="Spotify">
+  <img src="https://cdn-icons-png.flaticon.com/512/174/174872.png" alt="Spotify">
+</a>
+<a href="https://github.com/Nexus7828" target="_blank" rel="noopener noreferrer" title="GitHub">
+  <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="GitHub">
+</a>
+`;
+      terminal.innerHTML += logos + '\n';
+      terminal.scrollTop = terminal.scrollHeight;
+    },
+
+    secret: function() {
+      addLine('🎉 Bravo, t\'es gay mtn frro !');
+      addLine('Voici un petit message caché pour toi :');
+      addLine('"va bien niquer t\'as race, surtout toi TEHAN oui toi TEHAN!"');
+    },
+
+    clear: function() {
+      clearScreen();
+    }
+  };
+
+  input.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      const cmd = input.value.trim().toLowerCase();
+      if (cmd === '') return;
+
+      addLine('> ' + cmd);
+
+      if (commands.hasOwnProperty(cmd)) {
+        commands[cmd]();
+      } else {
+        addLine("BAHAHHAHAHAHAH TU T'ES TROMé SALAFISTE DE MERDE ART L'INFO 🤣🤣🤣");
+      }
+
+      addLine('> ');
+      input.value = '';
+    }
+  });
+
+  terminal.addEventListener('click', function() {
+    input.focus();
+  });
+
+  window.onload = function() {
+    input.focus();
+  };
+})();
+</script>
+
+</body>
+</html>
